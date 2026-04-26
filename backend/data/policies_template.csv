@@ -1,0 +1,26 @@
+﻿policy_id,zone,crop,premium_zwl,payout_zwl,rainfall_mm,temperature_c,drought_spei,trigger_met,insured
+P001,Zone I,Maize,900,120,840,22.1,0.8,0,1
+P002,Zone I,Sorghum,880,0,810,22.5,0.4,0,1
+P003,Zone I,Millet,860,60,790,23.0,0.1,0,1
+P004,Zone I,Maize,940,180,760,23.6,-0.2,0,1
+P005,Zone I,Sorghum,920,220,740,24.1,-0.4,0,1
+P006,Zone II,Maize,1050,450,690,24.0,-0.6,0,1
+P007,Zone II,Sorghum,1020,520,670,24.3,-0.8,0,1
+P008,Zone II,Millet,980,300,650,24.8,-0.3,0,1
+P009,Zone II,Maize,1080,700,620,25.0,-1.0,1,1
+P010,Zone II,Sorghum,1100,820,600,25.2,-1.2,1,1
+P011,Zone III,Maize,1200,1300,560,25.6,-1.1,1,1
+P012,Zone III,Sorghum,1180,1450,540,26.0,-1.4,1,1
+P013,Zone III,Millet,1150,980,520,26.2,-0.9,0,1
+P014,Zone III,Maize,1250,1700,500,26.5,-1.7,1,1
+P015,Zone III,Sorghum,1220,1600,480,26.8,-1.5,1,1
+P016,Zone IV,Maize,1450,2400,430,27.2,-1.9,1,1
+P017,Zone IV,Sorghum,1420,2200,410,27.4,-1.8,1,1
+P018,Zone IV,Millet,1380,1800,400,27.7,-1.6,1,1
+P019,Zone IV,Maize,1500,2800,380,28.1,-2.2,1,1
+P020,Zone IV,Sorghum,1480,2600,360,28.3,-2.0,1,1
+P021,Zone V,Maize,1700,3600,330,29.0,-2.4,1,1
+P022,Zone V,Sorghum,1660,3200,310,29.3,-2.3,1,1
+P023,Zone V,Millet,1600,2900,300,29.6,-2.1,1,1
+P024,Zone V,Maize,1750,4100,280,30.0,-2.7,1,1
+P025,Zone V,Sorghum,1720,3900,260,30.2,-2.6,1,1

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop Insurance System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#f0f0f0;padding:24px;-webkit-font-smoothing:antialiased}
+.page-header{margin-bottom:24px}
+.page-header h1{font-size:13px;font-weight:600;color:#111;margin-bottom:3px;letter-spacing:-.01em}
+.page-header p{font-size:11px;color:#999;font-weight:400}
+.slabel{font-size:10px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;margin-top:4px}
+.swrap{border-radius:14px;overflow:hidden;margin-bottom:32px;box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.06)}
+
+/* ── LOGIN ── */
+.login{display:flex;height:380px}
+.login-l{width:44%;background:#0f0f0f;display:flex;flex-direction:column;justify-content:center;padding:48px;position:relative}
+.login-r{flex:1;background:#ffffff;display:flex;align-items:center;justify-content:center;padding:48px}
+.login-eyebrow{font-size:9px;letter-spacing:.14em;color:#444;text-transform:uppercase;margin-bottom:16px;font-weight:500}
+.login-title{font-size:22px;font-weight:600;color:#fff;line-height:1.3;margin-bottom:10px;letter-spacing:-.02em}
+.login-sub{font-size:11px;color:#555;line-height:1.65;font-weight:400}
+.login-bottom{position:absolute;bottom:22px;left:48px;font-size:9px;color:#333;font-weight:500}
+.lf-wrap{width:100%;max-width:275px}
+.lf-wrap h3{font-size:16px;font-weight:600;color:#0f0f0f;margin-bottom:4px;letter-spacing:-.02em}
+.lf-wrap p{font-size:11px;color:#aaa;margin-bottom:26px;font-weight:400}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:10px;color:#888;margin-bottom:5px;font-weight:500;letter-spacing:.01em}
+.field input{width:100%;height:36px;border:1px solid #e8e8e8;border-radius:8px;background:#fafafa;padding:0 13px;font-size:12px;color:#111;outline:none;font-family:'Inter',sans-serif;transition:border .15s}
+.field input:focus{border-color:#0f0f0f;background:#fff}
+.btn-dark{width:100%;height:36px;background:#0f0f0f;border-radius:8px;font-size:12px;color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:6px;letter-spacing:-.01em;font-family:'Inter',sans-serif}
+.login-note{text-align:center;font-size:10px;color:#ddd;margin-top:14px;font-weight:400}
+
+/* ── APP SHELL ── */
+.shell{display:flex;height:640px}
+.sb{width:212px;min-width:212px;background:#0f0f0f;display:flex;flex-direction:column}
+.sb-logo{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sb-title{font-size:12px;font-weight:600;color:#fff;line-height:1.3;letter-spacing:-.01em}
+.sb-sub{font-size:9px;color:#444;margin-top:3px;font-weight:400}
+.sb-nav{padding:10px 0;flex:1;overflow-y:auto}
+.nav-section{padding:16px 18px 6px;font-size:9px;color:#333;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.ni{display:flex;align-items:center;gap:10px;padding:8px 18px;font-size:11px;color:#666;cursor:pointer;border-radius:0;transition:.12s;font-weight:400;letter-spacing:-.01em}
+.ni.a{background:rgba(255,255,255,.08);color:#fff;font-weight:500}
+.ni:hover:not(.a){color:#aaa;background:rgba(255,255,255,.04)}
+.ni-icon{width:15px;height:15px;opacity:.5;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.ni.a .ni-icon{opacity:1}
+.sb-foot{padding:14px 18px;border-top:1px solid rgba(255,255,255,.06);font-size:10px;color:#444;font-weight:400}
+.sb-user{font-size:10px;color:#888;margin-top:2px}
+
+/* ── TOPBAR ── */
+.topbar{height:52px;background:#fff;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0}
+.topbar-left{display:flex;align-items:center;gap:8px}
+.topbar-title{font-size:13px;font-weight:600;color:#0f0f0f;letter-spacing:-.02em}
+.topbar-tag{font-size:10px;color:#aaa;background:#f5f5f5;padding:2px 8px;border-radius:20px;font-weight:500}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.avatar{width:30px;height:30px;border-radius:50%;background:#0f0f0f;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:.02em}
+
+/* ── CONTENT ── */
+.content-area{flex:1;background:#f7f7f7;padding:20px;overflow:auto}
+
+/* ── STAT CARDS ── */
+.stat-row{display:grid;gap:12px;margin-bottom:14px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.stat-card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.stat-label{font-size:10px;color:#aaa;margin-bottom:6px;font-weight:500;letter-spacing:.01em}
+.stat-value{font-size:24px;font-weight:700;color:#0f0f0f;letter-spacing:-.03em;line-height:1}
+.stat-unit{font-size:13px;font-weight:400;color:#ccc;margin-left:2px}
+.stat-sub{font-size:10px;color:#ccc;margin-top:5px;font-weight:400}
+.stat-change{font-size:10px;font-weight:500;margin-top:4px}
+
+/* ── CARDS ── */
+.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04);margin-bottom:12px}
+.card-title{font-size:10px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.card-header-title{font-size:12px;font-weight:600;color:#111;letter-spacing:-.01em}
+.card-header-sub{font-size:10px;color:#bbb;font-weight:400}
+
+/* ── BARS ── */
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bar-label{font-size:11px;color:#555;min-width:95px;font-weight:400}
+.bar-track{flex:1;height:4px;background:#f0f0f0;border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;background:#0f0f0f;transition:width .3s}
+.bar-val{font-size:10px;color:#999;min-width:42px;text-align:right;font-weight:500}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;font-size:11px}
+.tbl th{text-align:left;padding:8px 12px;color:#bbb;font-weight:600;border-bottom:1px solid #f5f5f5;font-size:9px;text-transform:uppercase;letter-spacing:.05em;background:transparent}
+.tbl td{padding:9px 12px;color:#555;border-bottom:1px solid #f9f9f9;font-weight:400;letter-spacing:-.01em}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#fafafa}
+.tbl-hl td{background:#fafafa}
+.tbl-hl td:first-child{font-weight:500;color:#333}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;font-size:10px;padding:3px 9px;border-radius:20px;font-weight:600;letter-spacing:.01em}
+.b-ok{background:#f0f7f0;color:#2a6a2a}
+.b-warn{background:#fdf5e8;color:#8a5500}
+.b-bad{background:#fdf0f0;color:#8a1a1a}
+.b-crit{background:#0f0f0f;color:#fff}
+.b-sig{background:#0f0f0f;color:#fff;font-size:9px}
+.b-ns{background:#f5f5f5;color:#bbb;font-size:9px}
+.b-neutral{background:#f0f0f0;color:#666}
+
+/* ── SCENARIO BOXES ── */
+.sc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.sc-box{border-radius:10px;padding:12px;border:1px solid #eee;background:#fafafa}
+.sc-lbl{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#aaa;margin-bottom:6px}
+.sc-val{font-size:20px;font-weight:700;color:#0f0f0f;letter-spacing:-.03em;margin-bottom:2px}
+.sc-sub{font-size:10px;color:#bbb;font-weight:400}
+
+/* ── FORM ── */
+.fs-title{font-size:9px;font-weight:600;color:#bbb;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #f5f5f5;margin-top:14px}
+.fs-title:first-child{margin-top:0}
+.frow{display:grid;gap:10px;margin-bottom:12px}
+.fc2{grid-template-columns:1fr 1fr}
+.fc3{grid-template-columns:1fr 1fr 1fr}
+.fl label{display:block;font-size:10px;color:#aaa;margin-bottom:5px;font-weight:500}
+.fi{height:34px;width:100%;border:1px solid #eee;border-radius:8px;background:#fafafa;padding:0 12px;font-size:11px;color:#222;outline:none;font-family:'Inter',sans-serif;font-weight:400;transition:border .15s}
+.fi:focus{border-color:#0f0f0f;background:#fff}
+
+/* ── BUTTONS ── */
+.btn-p{height:32px;background:#0f0f0f;border-radius:8px;padding:0 16px;font-size:11px;color:#fff;font-weight:600;display:inline-flex;align-items:center;cursor:pointer;gap:5px;font-family:'Inter',sans-serif;letter-spacing:-.01em}
+.btn-s{height:32px;border:1px solid #e8e8e8;border-radius:8px;padding:0 14px;font-size:11px;color:#666;display:inline-flex;align-items:center;cursor:pointer;font-weight:500;font-family:'Inter',sans-serif;background:#fff}
+
+/* ── NOTICE ── */
+.info-strip{background:#fafafa;border:1px solid #f0f0f0;border-left:2px solid #ccc;border-radius:6px;padding:11px 14px;font-size:11px;color:#777;line-height:1.6;margin-bottom:14px;font-weight:400}
+
+/* ── RESULT CARD ── */
+.result-card{background:#fafafa;border:1px solid #f0f0f0;border-radius:12px;padding:16px;margin-bottom:12px}
+
+/* ── MAP ── */
+.zone-map{background:#f5f5f5;border-radius:10px;height:185px;position:relative;overflow:hidden}
+.zn{position:absolute;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;text-align:center;line-height:1.4;font-family:'Inter',sans-serif}
+.map-leg{position:absolute;bottom:10px;right:10px;background:rgba(255,255,255,.96);border-radius:8px;padding:7px 11px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.leg-row{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:9px;color:#666;font-weight:400}
+.leg-row:last-child{margin-bottom:0}
+.leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:4px;margin-bottom:16px;background:#f5f5f5;padding:3px;border-radius:10px;width:fit-content}
+.tab{padding:5px 14px;border-radius:7px;font-size:11px;color:#999;cursor:pointer;font-weight:500;font-family:'Inter',sans-serif;letter-spacing:-.01em}
+.tab.active{background:#fff;color:#0f0f0f;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.fsel{height:30px;border:1px solid #e8e8e8;border-radius:8px;background:#fff;padding:0 10px;font-size:11px;color:#555;font-family:'Inter',sans-serif;font-weight:400}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:#f5f5f5;margin:14px 0}
+
+/* ── SECTION ── */
+.section-label{font-size:11px;font-weight:600;color:#111;margin-bottom:12px;letter-spacing:-.01em}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Climate Risk & Crop Insurance Modelling System — UI Screens</h1>
+  <p>Chiwandanbebvu Reason Nyasha · H220099X · HIT Financial Engineering · 2026 · FastAPI + Next.js TypeScript</p>
+</div>
+
+<!-- ════════════════ SCREEN 1 — LOGIN ════════════════ -->
+<div class="slabel">Screen 1 — Login</div>
+<div class="swrap">
+  <div class="login">
+    <div class="login-l">
+      <div class="login-eyebrow">Harare Institute of Technology</div>
+      <div class="login-title">Climate Risk &<br>Crop Insurance<br>Modelling System</div>
+      <div class="login-sub">Zimbabwe Smallholder<br>Agricultural Research Platform</div>
+      <div class="login-bottom">Financial Engineering · BSc Honours · 2026</div>
+    </div>
+    <div class="login-r">
+      <div class="lf-wrap">
+        <h3>Sign in</h3>
+        <p>Access the research platform</p>
+        <div class="field"><label>Email address</label><input placeholder="researcher@hit.ac.zw"></div>
+        <div class="field"><label>Password</label><input type="password" placeholder="••••••••"></div>
+        <div class="btn-dark">Continue</div>
+        <div class="login-note">Access restricted to authorised researchers</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SCREEN 2 — DASHBOARD ════════════════ -->
+<div class="slabel">Screen 2 — Main research dashboard</div>
+<div class="swrap">
+  <div class="shell">
+    <div class="sb">
+      <div class="sb-logo">
+        <div class="sb-title">Climate Risk<br>& Insurance</div>
+        <div class="sb-sub">Research Platform · HIT</div>
+      </div>
+      <div class="sb-nav">
+        <div class="nav-section">Overview</div>
+        <div class="ni a">
+          <span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+          Dashboard
+        </div>
+        <div class="ni">
+          <span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></span>
+          Zone Analysis
+        </div>
+        <div class="nav-section">Modelling</div>
+        <div class="ni">
+          <span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+          Yield Modelling
+        </div>
+        <div class="ni">
+          <span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>
+          Insurance Performance
+        </div>
+        <div class="ni">
+          <span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+          ARIMAX Forecasts
+        </div>
+        <div class="nav-section">Data</div>
+        <div class="ni">
+          <span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span>
+          Farmer Survey
+        </div>
+        <div class="ni">
+          <span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></span>
+          Policy Simulator
+        </div>
+        <div class="ni">
+          <span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+          Reports
+        </div>
+      </div>
+      <div class="sb-foot">
+        <div style="font-size:10px;color:#fff;font-weight:500">Chiwandanbebvu R.N.</div>
+        <div class="sb-user">H220099X · Researcher</div>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-title">Research Overview</div>
+          <div class="topbar-tag">Zimbabwe 2000–2024</div>
+        </div>
+        <div class="topbar-right">
+          <div style="font-size:10px;color:#bbb;font-weight:400">n = 375 observations</div>
+          <div class="avatar">RN</div>
+        </div>
+      </div>
+      <div class="content-area">
+        <div class="stat-row g4">
+          <div class="stat-card">
+            <div class="stat-label">Avg Rainfall</div>
+            <div class="stat-value">569<span class="stat-unit">mm</span></div>
+            <div class="stat-sub">SD ± 278mm · 2000–2024</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg Crop Yield</div>
+            <div class="stat-value">2.24<span class="stat-unit"> t/ha</span></div>
+            <div class="stat-sub">Range 0.49–5.16 t/ha</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Insurance Adoption</div>
+            <div class="stat-value">35.8<span class="stat-unit">%</span></div>
+            <div class="stat-sub">n = 500 surveyed farmers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg Basis Risk</div>
+            <div class="stat-value">0.37</div>
+            <div class="stat-sub">Moderate index mismatch</div>
+          </div>
+        </div>
+        <div class="stat-row g2">
+          <div class="card">
+            <div class="card-title">Gamma GLM — Predictor Significance on Yield</div>
+            <div class="bar-row">
+              <span class="bar-label">Drought SPEI <span class="badge b-sig" style="font-size:8px;padding:1px 5px">***</span></span>
+              <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+              <span class="bar-val">p &lt; .001</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Rainfall mm <span class="badge b-warn" style="font-size:8px;padding:1px 5px">.</span></span>
+              <div class="bar-track"><div class="bar-fill" style="width:38%;background:#888"></div></div>
+              <span class="bar-val">p = .065</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Temperature <span class="badge b-ns" style="font-size:8px;padding:1px 5px">NS</span></span>
+              <div class="bar-track"><div class="bar-fill" style="width:17%;background:#d0d0d0"></div></div>
+              <span class="bar-val">p = .301</span>
+            </div>
+            <div style="font-size:10px;color:#bbb;margin-top:10px;line-height:1.6">IRR (SPEI) = 1.077 — each unit SPEI rise linked to 7.7% yield increase. Correlation r = –0.84. Drought is the dominant climate stressor across all zones.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Insurance Loss Ratio by Zone</div>
+            <div class="bar-row"><span class="bar-label">Zone V</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val" style="font-weight:600;color:#555">2.21</span></div>
+            <div class="bar-row"><span class="bar-label">Zone IV</span><div class="bar-track"><div class="bar-fill" style="width:79%;background:#444"></div></div><span class="bar-val" style="font-weight:600;color:#666">1.89</span></div>
+            <div class="bar-row"><span class="bar-label">Zone III</span><div class="bar-track"><div class="bar-fill" style="width:54%;background:#777"></div></div><span class="bar-val">1.29</span></div>
+            <div class="bar-row"><span class="bar-label">Zone II</span><div class="bar-track"><div class="bar-fill" style="width:29%;background:#aaa"></div></div><span class="bar-val">0.69</span></div>
+            <div class="bar-row"><span class="bar-label">Zone I</span><div class="bar-track"><div class="bar-fill" style="width:14%;background:#ccc"></div></div><span class="bar-val">0.34</span></div>
+            <div style="font-size:10px;color:#bbb;margin-top:10px">Loss ratio &gt; 1.0 indicates scheme paying out more than premiums collected. Zones III–V require redesign.</div>
+          </div>
+        </div>
+        <div class="stat-row g2">
+          <div class="card">
+            <div class="card-title">ARIMAX Forecast Scenarios — Zone III Maize</div>
+            <div class="sc-row">
+              <div class="sc-box"><div class="sc-lbl">Normal</div><div class="sc-val">2.85</div><div class="sc-sub">t/ha · 600mm · SPEI 0</div></div>
+              <div class="sc-box"><div class="sc-lbl">Drought</div><div class="sc-val">1.56</div><div class="sc-sub">t/ha · 350mm · SPEI –2</div></div>
+              <div class="sc-box"><div class="sc-lbl">Wet year</div><div class="sc-val">3.65</div><div class="sc-sub">t/ha · 800mm · SPEI +1</div></div>
+            </div>
+            <div style="font-size:10px;color:#bbb">RMSE = 0.691 · Ljung-Box p = 0.82 · Jarque-Bera p = 0.86</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Farmer Survey Summary (n = 500)</div>
+            <div class="bar-row"><span class="bar-label">Adopted insurance</span><div class="bar-track"><div class="bar-fill" style="width:36%"></div></div><span class="bar-val">35.8%</span></div>
+            <div class="bar-row"><span class="bar-label">Climate awareness</span><div class="bar-track"><div class="bar-fill" style="width:68%;background:#666"></div></div><span class="bar-val">3.40 / 5</span></div>
+            <div class="bar-row"><span class="bar-label">Trust in insurer</span><div class="bar-track"><div class="bar-fill" style="width:51%;background:#999"></div></div><span class="bar-val">2.55 / 4</span></div>
+            <div style="font-size:10px;color:#bbb;margin-top:10px;line-height:1.6">Avg age 47.55 yrs. Awareness–action disconnect: climate awareness high (3.40/5) but adoption remains low (35.8%).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SCREEN 3 — ZONE ANALYSIS ════════════════ -->
+<div class="slabel">Screen 3 — Zone analysis</div>
+<div class="swrap">
+  <div class="shell">
+    <div class="sb">
+      <div class="sb-logo"><div class="sb-title">Climate Risk<br>& Insurance</div><div class="sb-sub">Research Platform · HIT</div></div>
+      <div class="sb-nav">
+        <div class="nav-section">Overview</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>Dashboard</div>
+        <div class="ni a"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20"/></svg></span>Zone Analysis</div>
+        <div class="nav-section">Modelling</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>Yield Modelling</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>Insurance Performance</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></span>ARIMAX Forecasts</div>
+        <div class="nav-section">Data</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>Farmer Survey</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83"/></svg></span>Policy Simulator</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></span>Reports</div>
+      </div>
+      <div class="sb-foot"><div style="font-size:10px;color:#fff;font-weight:500">Chiwandanbebvu R.N.</div><div class="sb-user">H220099X · Researcher</div></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+      <div class="topbar">
+        <div class="topbar-left"><div class="topbar-title">Zone Analysis</div><div class="topbar-tag">5 agro-ecological zones</div></div>
+        <div class="topbar-right"><select class="fsel"><option>All zones</option><option>Zone I</option><option>Zone III</option><option>Zone V</option></select><div class="avatar">RN</div></div>
+      </div>
+      <div class="content-area">
+        <div class="stat-row g2">
+          <div class="card">
+            <div class="card-title">Spatial Distribution — Zimbabwe</div>
+            <div class="zone-map">
+              <div class="zn" style="background:#111;width:78px;height:56px;top:14px;left:48px">Zone I<br><span style="font-size:8px;font-weight:400;opacity:.7">&gt; 800mm</span></div>
+              <div class="zn" style="background:#333;width:84px;height:50px;top:30px;left:144px">Zone II<br><span style="font-size:8px;font-weight:400;opacity:.7">650–800mm</span></div>
+              <div class="zn" style="background:#666;width:80px;height:52px;top:80px;left:66px">Zone III<br><span style="font-size:8px;font-weight:400;opacity:.7">500–650mm</span></div>
+              <div class="zn" style="background:#999;color:#fff;width:74px;height:48px;top:102px;left:172px">Zone IV<br><span style="font-size:8px;font-weight:400;opacity:.8">400–500mm</span></div>
+              <div class="zn" style="background:#ccc;color:#444;width:70px;height:44px;top:124px;left:94px">Zone V<br><span style="font-size:8px;font-weight:400">&lt; 400mm</span></div>
+              <div class="map-leg">
+                <div class="leg-row"><div class="leg-dot" style="background:#111"></div>Zone I — Low risk</div>
+                <div class="leg-row"><div class="leg-dot" style="background:#666"></div>Zone III — Medium</div>
+                <div class="leg-row"><div class="leg-dot" style="background:#ccc;border:1px solid #ddd"></div>Zone V — Critical</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Zone Comparison</div>
+            <table class="tbl">
+              <tr><th>Zone</th><th>Rainfall</th><th>Yield</th><th>Basis Risk</th><th>Loss Ratio</th><th>Status</th></tr>
+              <tr><td>Zone I</td><td>~1050mm</td><td>3.75 t/ha</td><td>0.39</td><td>0.34</td><td><span class="badge b-ok">Sustainable</span></td></tr>
+              <tr><td>Zone II</td><td>~850mm</td><td>2.92 t/ha</td><td>0.35</td><td>0.69</td><td><span class="badge b-ok">Sustainable</span></td></tr>
+              <tr class="tbl-hl"><td>Zone III</td><td>~680mm</td><td>2.14 t/ha</td><td>0.35</td><td>1.29</td><td><span class="badge b-warn">Watch</span></td></tr>
+              <tr class="tbl-hl"><td>Zone IV</td><td>~480mm</td><td>1.88 t/ha</td><td>0.39</td><td>1.89</td><td><span class="badge b-bad">Unsustainable</span></td></tr>
+              <tr class="tbl-hl"><td>Zone V</td><td>~280mm</td><td>1.52 t/ha</td><td>0.37</td><td>2.21</td><td><span class="badge b-crit">Critical</span></td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Full Insurance Performance Metrics</div>
+          <table class="tbl">
+            <tr><th>Zone</th><th>Avg Premium (ZWL)</th><th>Avg Payout (ZWL)</th><th>Claim Freq.</th><th>Basis Risk</th><th>Total Premiums</th><th>Total Payouts</th><th>Loss Ratio</th><th>Status</th></tr>
+            <tr><td>Zone I</td><td>7,533</td><td>2,553</td><td>0.08</td><td>0.39</td><td>564,986</td><td>191,466</td><td>0.34</td><td><span class="badge b-ok">Sustainable</span></td></tr>
+            <tr><td>Zone II</td><td>9,306</td><td>6,410</td><td>0.20</td><td>0.35</td><td>697,955</td><td>480,786</td><td>0.69</td><td><span class="badge b-ok">Sustainable</span></td></tr>
+            <tr class="tbl-hl"><td>Zone III</td><td>10,929</td><td>14,059</td><td>0.44</td><td>0.35</td><td>819,696</td><td>1,054,389</td><td>1.29</td><td><span class="badge b-warn">Watch</span></td></tr>
+            <tr class="tbl-hl"><td>Zone IV</td><td>13,572</td><td>25,635</td><td>0.80</td><td>0.39</td><td>1,017,892</td><td>1,922,634</td><td>1.89</td><td><span class="badge b-bad">Unsustainable</span></td></tr>
+            <tr class="tbl-hl"><td>Zone V</td><td>13,902</td><td>30,714</td><td>0.96</td><td>0.37</td><td>1,042,686</td><td>2,303,520</td><td>2.21</td><td><span class="badge b-crit">Critical</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SCREEN 4 — YIELD MODELLING ════════════════ -->
+<div class="slabel">Screen 4 — Yield modelling (GLM + ARIMAX)</div>
+<div class="swrap">
+  <div class="shell">
+    <div class="sb">
+      <div class="sb-logo"><div class="sb-title">Climate Risk<br>& Insurance</div><div class="sb-sub">Research Platform · HIT</div></div>
+      <div class="sb-nav">
+        <div class="nav-section">Overview</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>Dashboard</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20"/></svg></span>Zone Analysis</div>
+        <div class="nav-section">Modelling</div>
+        <div class="ni a"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>Yield Modelling</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>Insurance Performance</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></span>ARIMAX Forecasts</div>
+        <div class="nav-section">Data</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>Farmer Survey</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4"/></svg></span>Policy Simulator</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></span>Reports</div>
+      </div>
+      <div class="sb-foot"><div style="font-size:10px;color:#fff;font-weight:500">Chiwandanbebvu R.N.</div><div class="sb-user">H220099X · Researcher</div></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+      <div class="topbar">
+        <div class="topbar-left"><div class="topbar-title">Yield Modelling</div><div class="topbar-tag">Statistical outputs</div></div>
+        <div class="topbar-right"><div class="btn-p" style="font-size:10px;height:30px">Export results</div></div>
+      </div>
+      <div class="content-area">
+        <div class="tabs">
+          <div class="tab active">Gamma GLM</div>
+          <div class="tab">Poisson GLM</div>
+          <div class="tab">Binomial GLM</div>
+          <div class="tab">ARIMAX</div>
+          <div class="tab">Diagnostics</div>
+        </div>
+        <div class="stat-row g2">
+          <div class="card">
+            <div class="card-title">Gamma GLM — Coefficient Table</div>
+            <table class="tbl">
+              <tr><th>Predictor</th><th>Coefficient</th><th>Std Err</th><th>z-value</th><th>p-value</th><th>IRR</th><th>Sig</th></tr>
+              <tr><td>Intercept</td><td>0.3832</td><td>0.115</td><td>3.338</td><td>0.001</td><td>1.467</td><td><span class="badge b-neutral">**</span></td></tr>
+              <tr><td>Rainfall mm</td><td>–0.0002</td><td>8.86e-05</td><td>–1.847</td><td>0.065</td><td>0.9998</td><td><span class="badge b-warn">.</span></td></tr>
+              <tr><td>Temperature °C</td><td>0.0046</td><td>0.004</td><td>1.033</td><td>0.301</td><td>1.0046</td><td><span class="badge b-ns">NS</span></td></tr>
+              <tr class="tbl-hl"><td style="font-weight:600;color:#111">Drought SPEI</td><td style="font-weight:600">0.0742</td><td>0.011</td><td>6.470</td><td style="font-weight:600">&lt; 0.001</td><td style="font-weight:600">1.0770</td><td><span class="badge b-sig">***</span></td></tr>
+            </table>
+            <div style="font-size:10px;color:#bbb;margin-top:10px;line-height:1.6">7.7% yield increase per unit SPEI rise. Only significant predictor at 1% level. Pearson r = –0.84 between SPEI and yield.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Diagnostic Tests</div>
+            <table class="tbl">
+              <tr><th>Test</th><th>Statistic</th><th>p-value</th><th>Result</th></tr>
+              <tr><td>Shapiro-Wilk Normality</td><td>—</td><td>0.7742</td><td><span class="badge b-ok">Pass</span></td></tr>
+              <tr><td>Breusch-Pagan Heterosked.</td><td>—</td><td>0.1460</td><td><span class="badge b-ok">Pass</span></td></tr>
+              <tr><td>VIF — Rainfall mm</td><td>1.18</td><td>—</td><td><span class="badge b-ok">No issue</span></td></tr>
+              <tr><td>VIF — Temperature °C</td><td>1.06</td><td>—</td><td><span class="badge b-ok">No issue</span></td></tr>
+              <tr><td>VIF — Drought SPEI</td><td>1.11</td><td>—</td><td><span class="badge b-ok">No issue</span></td></tr>
+              <tr class="tbl-hl"><td style="font-weight:500">ADF Stationarity</td><td>–6.955</td><td>0.0000</td><td><span class="badge b-sig">Stationary</span></td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">ARIMAX Model — Zone III Maize Yield Forecasting (2000–2024)</div>
+          <div class="stat-row g3" style="margin-bottom:0">
+            <div>
+              <div class="fs-title">Model Parameters</div>
+              <table class="tbl">
+                <tr><th>Parameter</th><th>Coeff.</th><th>p-value</th></tr>
+                <tr><td>Rainfall mm</td><td>0.0007</td><td>0.365 NS</td></tr>
+                <tr><td>Temperature °C</td><td>–0.0436</td><td>0.142 NS</td></tr>
+                <tr class="tbl-hl"><td style="font-weight:600">Drought SPEI</td><td style="font-weight:600">–0.6069</td><td style="font-weight:600">&lt; 0.001 ***</td></tr>
+                <tr><td>AR(1)</td><td>0.1296</td><td>0.731 NS</td></tr>
+                <tr><td>MA(1)</td><td>–0.9107</td><td>&lt; 0.001 ***</td></tr>
+              </table>
+            </div>
+            <div>
+              <div class="fs-title">Fit Diagnostics</div>
+              <table class="tbl">
+                <tr><th>Metric</th><th>Value</th><th>Status</th></tr>
+                <tr><td>RMSE</td><td>0.691</td><td><span class="badge b-ok">Acceptable</span></td></tr>
+                <tr><td>Ljung-Box p</td><td>0.82</td><td><span class="badge b-ok">No autocorr.</span></td></tr>
+                <tr><td>Jarque-Bera p</td><td>0.86</td><td><span class="badge b-ok">Normal resid.</span></td></tr>
+              </table>
+            </div>
+            <div>
+              <div class="fs-title">Climate Scenario Forecasts</div>
+              <div style="display:flex;flex-direction:column;gap:7px">
+                <div class="sc-box" style="display:flex;justify-content:space-between;align-items:center;padding:10px 13px">
+                  <div><div class="sc-lbl" style="margin-bottom:2px">Normal season</div><div style="font-size:9px;color:#bbb">600mm · SPEI 0</div></div>
+                  <div style="font-size:18px;font-weight:700;color:#111;letter-spacing:-.03em">2.85 t/ha</div>
+                </div>
+                <div class="sc-box" style="display:flex;justify-content:space-between;align-items:center;padding:10px 13px">
+                  <div><div class="sc-lbl" style="margin-bottom:2px">Drought scenario</div><div style="font-size:9px;color:#bbb">350mm · SPEI –2</div></div>
+                  <div style="font-size:18px;font-weight:700;color:#111;letter-spacing:-.03em">1.56 t/ha</div>
+                </div>
+                <div class="sc-box" style="display:flex;justify-content:space-between;align-items:center;padding:10px 13px">
+                  <div><div class="sc-lbl" style="margin-bottom:2px">Wet year</div><div style="font-size:9px;color:#bbb">800mm · SPEI +1</div></div>
+                  <div style="font-size:18px;font-weight:700;color:#111;letter-spacing:-.03em">3.65 t/ha</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SCREEN 5 — POLICY SIMULATOR ════════════════ -->
+<div class="slabel">Screen 5 — Insurance policy simulator</div>
+<div class="swrap">
+  <div class="shell">
+    <div class="sb">
+      <div class="sb-logo"><div class="sb-title">Climate Risk<br>& Insurance</div><div class="sb-sub">Research Platform · HIT</div></div>
+      <div class="sb-nav">
+        <div class="nav-section">Overview</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>Dashboard</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20"/></svg></span>Zone Analysis</div>
+        <div class="nav-section">Modelling</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>Yield Modelling</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>Insurance Performance</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></span>ARIMAX Forecasts</div>
+        <div class="nav-section">Data</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>Farmer Survey</div>
+        <div class="ni a"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83"/></svg></span>Policy Simulator</div>
+        <div class="ni"><span class="ni-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></span>Reports</div>
+      </div>
+      <div class="sb-foot"><div style="font-size:10px;color:#fff;font-weight:500">Chiwandanbebvu R.N.</div><div class="sb-user">H220099X · Researcher</div></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+      <div class="topbar">
+        <div class="topbar-left"><div class="topbar-title">Policy Simulator</div><div class="topbar-tag">Test insurance design scenarios</div></div>
+        <div class="topbar-right">
+          <div class="btn-s" style="font-size:10px;height:30px;margin-right:5px">Reset</div>
+          <div class="btn-p" style="font-size:10px;height:30px">Run simulation</div>
+        </div>
+      </div>
+      <div class="content-area">
+        <div class="info-strip">Based on ARIMAX results: Drought SPEI coefficient = –0.6069 (p &lt; 0.001). A one-unit drop in SPEI reduces yield by ~0.61 t/ha. Simulate premium and trigger settings to find a financially sustainable insurance design (Chiwandanbebvu, 2025).</div>
+        <div class="stat-row g2">
+          <div class="card">
+            <div class="card-title">Input Parameters</div>
+            <div class="fs-title">Climate Scenario</div>
+            <div class="frow fc2">
+              <div class="fl"><label>Zone</label><select class="fi"><option>Zone III — Midlands</option><option>Zone IV — Masvingo</option><option>Zone V — Semi-arid</option></select></div>
+              <div class="fl"><label>Crop</label><select class="fi"><option>Maize</option><option>Sorghum</option><option>Millet</option></select></div>
+            </div>
+            <div class="frow fc3">
+              <div class="fl"><label>Rainfall (mm)</label><input class="fi" value="450"></div>
+              <div class="fl"><label>Temperature (°C)</label><input class="fi" value="28"></div>
+              <div class="fl"><label>Drought SPEI</label><input class="fi" value="–1.5"></div>
+            </div>
+            <div class="fs-title">Insurance Design</div>
+            <div class="frow fc2">
+              <div class="fl"><label>Annual Premium (ZWL)</label><input class="fi" value="12,500"></div>
+              <div class="fl"><label>Payout Trigger (SPEI)</label><input class="fi" value="–1.0"></div>
+            </div>
+            <div class="frow fc2">
+              <div class="fl"><label>Max Payout (ZWL)</label><input class="fi" value="28,000"></div>
+              <div class="fl"><label>Govt Subsidy</label><select class="fi"><option>0% — No subsidy</option><option>20%</option><option>30% (recommended)</option><option>50%</option></select></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:6px">
+              <div class="btn-s" style="flex:1;justify-content:center;font-size:11px">Save scenario</div>
+              <div class="btn-p" style="flex:2;justify-content:center;font-size:11px">Run simulation</div>
+            </div>
+          </div>
+          <div>
+            <div class="result-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+                <div>
+                  <div style="font-size:12px;font-weight:600;color:#111;letter-spacing:-.02em">Simulation Result</div>
+                  <div style="font-size:10px;color:#bbb;margin-top:3px;font-weight:400">Zone III · Maize · SPEI –1.5 · 450mm</div>
+                </div>
+                <div style="text-align:right">
+                  <div style="font-size:26px;font-weight:700;color:#0f0f0f;letter-spacing:-.04em">1.78</div>
+                  <div style="font-size:10px;color:#bbb;font-weight:400">predicted t/ha</div>
+                </div>
+              </div>
+              <div class="bar-row"><span class="bar-label">Loss ratio</span><div class="bar-track"><div class="bar-fill" style="width:65%;background:#444"></div></div><span class="bar-val" style="font-weight:600;color:#555">1.42</span></div>
+              <div class="bar-row"><span class="bar-label">Basis risk</span><div class="bar-track"><div class="bar-fill" style="width:37%"></div></div><span class="bar-val">0.37</span></div>
+              <div class="bar-row"><span class="bar-label">Trigger met</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#111"></div></div><span class="bar-val" style="font-weight:600">Yes</span></div>
+              <div class="bar-row"><span class="bar-label">Est. payout</span><div class="bar-track"><div class="bar-fill" style="width:70%;background:#777"></div></div><span class="bar-val">ZWL 19,600</span></div>
+            </div>
+            <div class="card">
+              <div class="card-title">Recommendation</div>
+              <div style="font-size:11px;color:#666;line-height:1.7;margin-bottom:10px;font-weight:400">Loss ratio of 1.42 is financially unsustainable. Recommended adjustments based on ARIMAX findings:</div>
+              <div style="font-size:11px;color:#333;line-height:2.1;background:#f8f8f8;border-radius:8px;padding:12px;font-weight:400">
+                → Raise premium to ZWL 16,000–18,000<br>
+                → Adjust trigger threshold to SPEI –1.2<br>
+                → Apply 30% government subsidy<br>
+                → Cap maximum payout at ZWL 22,000
+              </div>
+              <div class="info-strip" style="margin-top:10px;margin-bottom:0;font-size:10px">Zone III loss ratio &gt;1.0 confirms design misalignment (Chantarat et al., 2013). Below-average weather station density contributes to basis risk = 0.37.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;font-size:10px;color:#bbb;padding:16px 0;font-weight:400;letter-spacing:.01em">
+  Modelling the Impact of Climate Change Related Risks on Crop Insurance in Zimbabwe · Chiwandanbebvu Reason Nyasha · H220099X · HIT Financial Engineering · 2026
+</div>
+
+</body>
+</html>
